@@ -139,24 +139,18 @@ def send_monthly_reports():
 
 
 
-@shared_task(name='tasks.export_patient_csv')
-def export_patient_csv(patient_id):
-    from extensions import mail
-
+def build_patient_csv(patient_id):
     patient = Patient.query.get(patient_id)
     if not patient:
-        print(f"[CSV] Patient {patient_id} not found")
-        return {'error': 'Patient not found'}
+        return None, None
 
     appointments = Appointment.query.filter_by(
         patient_id=patient_id
     ).order_by(Appointment.appointment_date.desc()).all()
 
-   
     output = io.StringIO()
     writer = csv.writer(output)
 
-  
     writer.writerow([
         'Patient ID',
         'Patient Name',
@@ -172,7 +166,6 @@ def export_patient_csv(patient_id):
         'Next Visit Suggested',
     ])
 
-   
     for appt in appointments:
         treatment = appt.treatment
         writer.writerow([
@@ -192,6 +185,17 @@ def export_patient_csv(patient_id):
 
     csv_content = output.getvalue()
     output.close()
+    return patient, csv_content
+
+
+@shared_task(name='tasks.export_patient_csv')
+def export_patient_csv(patient_id):
+    from extensions import mail
+
+    patient, csv_content = build_patient_csv(patient_id)
+    if not patient:
+        print(f"[CSV] Patient {patient_id} not found")
+        return {'error': 'Patient not found'}
 
     msg = Message(
         subject    = 'HMS – Your Treatment History Export',

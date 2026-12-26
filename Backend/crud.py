@@ -969,17 +969,23 @@ class PatientExportCSV(Resource):
             return make_response(jsonify({'message': 'Patient profile not found'}), 404)
 
         try:
-            from tasks import export_patient_csv
-            res = export_patient_csv(patient.id)
-            if 'error' in res:
-                return make_response(jsonify({'message': res['error']}), 400)
+            from tasks import build_patient_csv, export_patient_csv
+            found, csv_content = build_patient_csv(patient.id)
+            if not found:
+                return make_response(jsonify({'message': 'Patient not found'}), 404)
+            try:
+                export_patient_csv.delay(patient.id)
+            except Exception as celery_err:
+                print(f"[CSV] Background email enqueue skipped: {celery_err}")
             return make_response(jsonify({
-                'message' : 'Export complete. You will receive your treatment history CSV by email shortly.',
+                'message'  : 'Treatment history CSV exported.',
+                'filename' : f'treatment_history_{patient.id}.csv',
+                'csv'      : csv_content,
             }), 200)
         except Exception as e:
             return make_response(jsonify({
-                'message' : f'Export service failed: {str(e)}',
-            }), 503)
+                'message' : f'Export failed: {str(e)}',
+            }), 500)
 
 
 class PatientDashboardApi(Resource):

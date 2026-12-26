@@ -69,11 +69,28 @@ export default {
   methods: {
     async exportCsv() {
       this.exporting = true
-      const res = await api.post('/patient/export/csv')
-      this.exporting = false
-      this.msg = res.message || 'Export completed'
-      this.msgType = res.message && res.message.includes('failed') ? 'alert-danger' : 'alert-success'
-      setTimeout(() => this.msg='', 5000)
+      try {
+        const res = await api.post('/patient/export/csv')
+        if (res.csv) {
+          const blob = new Blob([res.csv], { type: 'text/csv;charset=utf-8;' })
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = res.filename || 'treatment_history.csv'
+          document.body.appendChild(a)
+          a.click()
+          document.body.removeChild(a)
+          URL.revokeObjectURL(url)
+        }
+        this.msg = res.message || 'Export completed'
+        this.msgType = res.csv ? 'alert-success' : 'alert-danger'
+      } catch (e) {
+        this.msg = 'Export failed. Please try again.'
+        this.msgType = 'alert-danger'
+      } finally {
+        this.exporting = false
+        setTimeout(() => this.msg='', 5000)
+      }
     },
     badge(s) {
       return { Booked:'bg-primary', Completed:'bg-success', Cancelled:'bg-danger' }[s] || 'bg-secondary'
