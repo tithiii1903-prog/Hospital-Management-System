@@ -12,5 +12,7 @@ passlib
 bcrypt
 gunicorn
 psycopg[binary]
+packaging
 gunicorn
 psycopg[binary]
+packaging
