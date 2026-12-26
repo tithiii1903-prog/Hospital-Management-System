@@ -3,33 +3,227 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/ui/">
     <title>Hospital Management System</title>
 
-    <!-- Bootstrap 5 CSS -->
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <!-- Bootstrap Icons -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    
+    <style>
+      :root {
+        --brown-900: #3E2723;
+        --brown-800: #4E342E;
+        --brown-700: #5D4037;
+        --brown-600: #6D4C41;
+        --brown-500: #795548;
+        --brown-400: #8D6E63;
+        --brown-300: #A1887F;
+        --brown-200: #BCAAA4;
+        --brown-100: #D7CCC8;
+        --brown-50:  #EFEBE9;
+        --cream:     #FFF8F0;
+        --brown-accent: #BF360C;
+      }
+
+      * { font-family: 'Nunito', sans-serif !important; }
+
+      body {
+        background-color: var(--cream) !important;
+        color: var(--brown-900);
+      }
+
+      
+      .navbar-brown {
+        background: linear-gradient(135deg, var(--brown-800), var(--brown-600)) !important;
+      }
+
+      
+      .btn-primary {
+        background-color: var(--brown-600) !important;
+        border-color: var(--brown-700) !important;
+        color: #fff !important;
+      }
+      .btn-primary:hover {
+        background-color: var(--brown-700) !important;
+        border-color: var(--brown-800) !important;
+      }
+      .btn-outline-primary {
+        color: var(--brown-600) !important;
+        border-color: var(--brown-600) !important;
+      }
+      .btn-outline-primary:hover {
+        background-color: var(--brown-600) !important;
+        color: #fff !important;
+      }
+      .btn-outline-light {
+        border-color: var(--brown-100) !important;
+        color: var(--brown-100) !important;
+      }
+      .btn-outline-light:hover {
+        background-color: var(--brown-100) !important;
+        color: var(--brown-800) !important;
+      }
+      .btn-light {
+        background-color: var(--brown-50) !important;
+        color: var(--brown-800) !important;
+        border-color: var(--brown-200) !important;
+      }
+      .btn-success, .btn-outline-success {
+        background-color: var(--brown-400) !important;
+        border-color: var(--brown-500) !important;
+        color: #fff !important;
+      }
+      .btn-outline-success {
+        background-color: transparent !important;
+        color: var(--brown-500) !important;
+      }
+      .btn-outline-success:hover {
+        background-color: var(--brown-500) !important;
+        color: #fff !important;
+      }
+      .btn-warning, .btn-outline-warning {
+        background-color: #C8956C !important;
+        border-color: #B8854C !important;
+        color: #fff !important;
+      }
+      .btn-outline-warning {
+        background-color: transparent !important;
+        color: #B8854C !important;
+      }
+      .btn-outline-warning:hover {
+        background-color: #B8854C !important;
+        color: #fff !important;
+      }
+      .btn-danger {
+        background-color: var(--brown-accent) !important;
+        border-color: #8B2500 !important;
+      }
+      .btn-outline-danger {
+        color: var(--brown-accent) !important;
+        border-color: var(--brown-accent) !important;
+      }
+      .btn-outline-danger:hover {
+        background-color: var(--brown-accent) !important;
+        color: #fff !important;
+      }
+      .btn-info {
+        background-color: var(--brown-300) !important;
+        border-color: var(--brown-400) !important;
+        color: #fff !important;
+      }
+
+      
+      .badge.bg-primary { background-color: var(--brown-600) !important; }
+      .badge.bg-success { background-color: var(--brown-400) !important; }
+      .badge.bg-warning { background-color: #C8956C !important; color: var(--brown-900) !important; }
+      .badge.bg-info    { background-color: var(--brown-300) !important; }
+      .badge.bg-danger  { background-color: var(--brown-accent) !important; }
+
+      
+      .table-primary, .table-primary > th, .table-primary > td {
+        background-color: var(--brown-100) !important;
+        color: var(--brown-900) !important;
+      }
+      .table-success, .table-success > th, .table-success > td {
+        background-color: var(--brown-100) !important;
+        color: var(--brown-900) !important;
+      }
+      .table-light, .table-light > th, .table-light > td {
+        background-color: var(--brown-50) !important;
+      }
+      .table-hover tbody tr:hover {
+        background-color: var(--brown-50) !important;
+      }
+
+      
+      .card { border-color: var(--brown-200) !important; }
+      .card-header { background-color: var(--brown-100) !important; }
+
+      
+      .glass-card {
+        background: rgba(255, 248, 240, 0.85);
+        border: 1px solid var(--brown-200);
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(62, 39, 35, 0.08);
+      }
+      .stat-card { border-left: 4px solid var(--brown-500); padding: 1.2rem; }
+      .stat-icon { font-size: 2rem; opacity: 0.3; }
+
+      
+      .sidebar-brown {
+        background-color: var(--brown-50) !important;
+        border-right: 1px solid var(--brown-200) !important;
+      }
+      .sidebar-brown .list-group-item {
+        background-color: transparent !important;
+        border: none;
+        color: var(--brown-700);
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: all 0.2s;
+      }
+      .sidebar-brown .list-group-item:hover,
+      .sidebar-brown .list-group-item.router-link-active {
+        background-color: var(--brown-100) !important;
+        color: var(--brown-900);
+      }
+
+      
+      .form-control:focus, .form-select:focus {
+        border-color: var(--brown-400) !important;
+        box-shadow: 0 0 0 0.2rem rgba(121, 85, 72, 0.25) !important;
+      }
+
+      
+      a { color: var(--brown-600); }
+      a:hover { color: var(--brown-800); }
+
+      
+      .text-primary { color: var(--brown-600) !important; }
+      .text-success { color: var(--brown-500) !important; }
+      .text-info    { color: var(--brown-400) !important; }
+
+      
+      .alert-success { background-color: var(--brown-50); border-color: var(--brown-200); color: var(--brown-800); }
+      .alert-danger  { background-color: #FBE9E7; border-color: #FFAB91; color: #BF360C; }
+      .alert-info    { background-color: var(--brown-50); border-color: var(--brown-200); color: var(--brown-700); }
+
+      
+      .spinner-border { color: var(--brown-600) !important; }
+
+      
+      .animate-fade { animation: fadeIn 0.3s ease; }
+      @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+      
+      .modal-content { border: 1px solid var(--brown-200); }
+      .modal-header { background-color: var(--brown-50); border-bottom-color: var(--brown-200); }
+      .modal-footer { border-top-color: var(--brown-200); }
+    </style>
   </head>
   <body>
     <div id="app"></div>
 
-    <!-- Vue 3 + Vuex + Vue Router (CDN) -->
+    
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="https://unpkg.com/vuex@4/dist/vuex.global.prod.js"></script>
     <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
 
-    <!-- vue3-sfc-loader  -->
+    
     <script src="https://cdn.jsdelivr.net/npm/vue3-sfc-loader@0.9.5/dist/vue3-sfc-loader.js"></script>
 
-    <!-- SFC loader helper -->
+    
     <script>
       const { loadModule } = window['vue3-sfc-loader'];
 
       const sfcOptions = {
         moduleCache: { vue: Vue },
         async getFile(url) {
-          // Robust path handling
           const path = url.startsWith('/') ? url.slice(1) : url;
           const res = await fetch(path);
           if (!res.ok) throw Object.assign(new Error(path + ' ' + res.statusText), { res });
@@ -47,12 +241,12 @@
       }
     </script>
 
-    <!-- App scripts (order matters: store → router → main) -->
+    
     <script src="store.js"></script>
     <script src="router.js"></script>
     <script src="main.js"></script>
 
-    <!-- Bootstrap JS -->
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
