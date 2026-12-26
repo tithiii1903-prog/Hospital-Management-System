@@ -5,7 +5,7 @@ const { useRouter }  = VueRouter
 window.api = {
   BASE: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://localhost:5000/api'
-    : 'https://YOUR-RENDER-BACKEND.onrender.com/api',
+    : 'https://hospital-management-system-ykwv.onrender.com/api',
 
   headers() {
     const token = localStorage.getItem('token')
