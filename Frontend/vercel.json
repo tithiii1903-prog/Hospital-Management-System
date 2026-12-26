@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": null,
-  "buildCommand": null,
+  "installCommand": "echo 'Skipping install'",
+  "buildCommand": "echo 'Skipping build'",
   "outputDirectory": "."
 }

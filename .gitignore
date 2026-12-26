@@ -1,0 +1,35 @@
+# Python & Virtual Environments
+venv/
+Backend/venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Flask / SQLite / Celery runtime files
+*.db
+*.sqlite
+*.sqlite3
+Backend/instance/
+celerybeat-schedule*
+*.pid
+
+# Node / Frontend build & dependencies
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+dist/
+.vercel/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
