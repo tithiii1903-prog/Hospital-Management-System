@@ -22,7 +22,9 @@ def _get_database_uri():
         'postgresql://postgres:%23pHVZa5Y.j%2F8C%23W@db.uhdqqbvhcmcsspxfwsfc.supabase.co:5432/postgres',
     )
     if uri.startswith('postgres://'):
-        uri = uri.replace('postgres://', 'postgresql://', 1)
+        uri = uri.replace('postgres://', 'postgresql+psycopg://', 1)
+    elif uri.startswith('postgresql://'):
+        uri = uri.replace('postgresql://', 'postgresql+psycopg://', 1)
     return uri
 
 
