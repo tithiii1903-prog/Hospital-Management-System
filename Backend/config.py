@@ -1,8 +1,23 @@
 import os
 
 
+def _env_str(key, default):
+    val = os.environ.get(key)
+    if not val or 'os.environ.get' in val:
+        return default
+    return val
+
+
+def _env_int(key, default):
+    val = _env_str(key, str(default))
+    try:
+        return int(val)
+    except ValueError:
+        return default
+
+
 def _get_database_uri():
-    uri = os.environ.get(
+    uri = _env_str(
         'DATABASE_URL',
         'postgresql://postgres:%23pHVZa5Y.j%2F8C%23W@db.uhdqqbvhcmcsspxfwsfc.supabase.co:5432/postgres',
     )
@@ -23,25 +38,25 @@ _DEFAULT_REDIS_URL = 'rediss://default:gQAAAAAABAS3AAIgcDIxNDhhNWJkMWRmYmE0ZGU2O
 
 class Config:
 
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'my_secret_key')
+    SECRET_KEY = _env_str('SECRET_KEY', 'my_secret_key')
     SQLALCHEMY_DATABASE_URI = _get_database_uri()
 
-    SECURITY_PASSWORD_SALT = os.environ.get('SECURITY_PASSWORD_SALT', 'my_serect_key')
+    SECURITY_PASSWORD_SALT = _env_str('SECURITY_PASSWORD_SALT', 'my_serect_key')
     SECURITY_PASSWORD_HASH = 'bcrypt'
     SECURITY_REGISTERABLE = False
     WTF_CSRF_ENABLED = False
     SECURITY_TOKEN_AUTHENTICATION_HEADER = 'Authentication-Token'
 
-    CELERY_BROKER_URL     = _ensure_redis_ssl(os.environ.get('CELERY_BROKER_URL', _DEFAULT_REDIS_URL))
-    CELERY_RESULT_BACKEND = _ensure_redis_ssl(os.environ.get('CELERY_RESULT_BACKEND', _DEFAULT_REDIS_URL))
+    CELERY_BROKER_URL     = _ensure_redis_ssl(_env_str('CELERY_BROKER_URL', _DEFAULT_REDIS_URL))
+    CELERY_RESULT_BACKEND = _ensure_redis_ssl(_env_str('CELERY_RESULT_BACKEND', _DEFAULT_REDIS_URL))
 
-    MAIL_SERVER   = os.environ.get('MAIL_SERVER', 'smtp.gmail.com')
-    MAIL_PORT     = int(os.environ.get('MAIL_PORT', 587))
-    MAIL_USE_TLS  = os.environ.get('MAIL_USE_TLS', 'true').lower() == 'true'
-    MAIL_USERNAME = os.environ.get('MAIL_USERNAME', 'tithiii1903@gmail.com')
-    MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD', 'wfkylrzlzquydjqh')
-    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER', 'tithiii1903@gmail.com')
+    MAIL_SERVER   = _env_str('MAIL_SERVER', 'smtp.gmail.com')
+    MAIL_PORT     = _env_int('MAIL_PORT', 587)
+    MAIL_USE_TLS  = _env_str('MAIL_USE_TLS', 'true').lower() == 'true'
+    MAIL_USERNAME = _env_str('MAIL_USERNAME', 'tithiii1903@gmail.com')
+    MAIL_PASSWORD = _env_str('MAIL_PASSWORD', 'wfkylrzlzquydjqh')
+    MAIL_DEFAULT_SENDER = _env_str('MAIL_DEFAULT_SENDER', 'tithiii1903@gmail.com')
 
     CACHE_TYPE            = 'RedisCache'
-    CACHE_REDIS_URL       = _ensure_redis_ssl(os.environ.get('CACHE_REDIS_URL', _DEFAULT_REDIS_URL))
+    CACHE_REDIS_URL       = _ensure_redis_ssl(_env_str('CACHE_REDIS_URL', _DEFAULT_REDIS_URL))
     CACHE_DEFAULT_TIMEOUT = 300
