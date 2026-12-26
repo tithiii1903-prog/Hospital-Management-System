@@ -10,4 +10,7 @@ redis
 email-validator
 passlib
 bcrypt
-
+gunicorn
+psycopg2-binary
+gunicorn
+psycopg2-binary
